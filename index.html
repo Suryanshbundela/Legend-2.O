@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGENDARY CLASSES - Premium Coaching Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D4651F;
+            --secondary: #F39C12;
+            --accent: #C0392B;
+            --light: #FEF5E7;
+            --dark: #1A1A1A;
+            --gray: #E8E8E8;
+            --success: #27AE60;
+            --error: #E74C3C;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 0;
+            box-shadow: 0 4px 30px rgba(212, 101, 31, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .logo-text {
+            font-family: 'Aleo', serif;
+            letter-spacing: 2px;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--light);
+            transition: var(--transition);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 200px;
+            padding: 0.6rem 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid transparent;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--light);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn, .login-link, .register-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover, .login-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .register-btn {
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(212, 101, 31, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 25px rgba(212, 101, 31, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero-section {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(212, 101, 31, 0.8), rgba(192, 57, 43, 0.8));
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Aleo', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ============ SECTION ============ */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            background: var(--light);
+        }
+
+        .section-title {
+            font-family: 'Aleo', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        /* ============ STATS ============ */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background: var(--light);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            font-family: 'Aleo', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        /* ============ GRID ============ */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* ============ CARDS ============ */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(212, 101, 31, 0.2);
+        }
+
+        .card h3 {
+            font-family: 'Aleo', serif;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .fee-card.highlight {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .fee-amount {
+            font-family: 'Aleo', serif;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .fee-benefits {
+            list-style: none;
+            text-align: left;
+            margin-top: 1rem;
+        }
+
+        .fee-benefits li {
+            padding: 0.5rem 0;
+            color: #555;
+        }
+
+        .schedule-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(212, 101, 31, 0.3);
+            transition: var(--transition);
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .schedule-card .time {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ============ ABOUT ============ */
+        .about-content {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .facility {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .facility:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ============ CONTACT ============ */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Aleo', serif;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(212, 101, 31, 0.2);
+        }
+
+        /* ============ AUTH ============ */
+        .auth-page {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+        }
+
+        .auth-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .auth-card h2 {
+            font-family: 'Aleo', serif;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .auth-card form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .auth-card input,
+        .auth-card select {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .auth-card input:focus,
+        .auth-card select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(212, 101, 31, 0.2);
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: var(--error);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .auth-card p {
+            text-align: center;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        .auth-card p a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ============ DASHBOARD ============ */
+        .dashboard-page {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-family: 'Aleo', serif;
+            font-size: 2rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .big-number {
+            font-family: 'Aleo', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .tests-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .test-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .test-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============ ADMIN ============ */
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .tab-button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-table th {
+            background: var(--light);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 2px solid #ddd;
+        }
+
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .status {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* ============ PAGES ============ */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .search-input {
+                width: 150px;
+                font-size: 0.8rem;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+
+            .admin-table {
+                font-size: 0.9rem;
+            }
+
+            .admin-table td, .admin-table th {
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a class="logo" onclick="showPage('home')">
+                <span>🎓</span>
+                <span class="logo-text">LEGENDARY</span>
+            </a>
+            
+            <div class="nav-center">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('home')">About</a>
+                <a onclick="showPage('home')">Achievers</a>
+                <a onclick="showPage('home')">Teachers</a>
+                <a onclick="showPage('home')">Fees</a>
+            </div>
+
+            <div class="nav-right">
+                <input type="text" class="search-input" placeholder="Search..." id="searchInput" onkeyup="performSearch()">
+                <div id="navAuth"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">LEGENDS MAKE THEIR OWN WAY</h1>
+                <p class="hero-subtitle">97% Success Rate | 5+ Years Excellence | 500+ Students</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showPage('register')">Enroll Now</button>
+                    <button class="btn-secondary" onclick="scrollToSection('fees')">Explore Courses</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>500+</h3>
+                <p>Active Students</p>
+            </div>
+            <div class="stat-card">
+                <h3>97%</h3>
+                <p>Success Rate</p>
+            </div>
+            <div class="stat-card">
+                <h3>5+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-card">
+                <h3>6</h3>
+                <p>Expert Teachers</p>
+            </div>
+        </div>
+
+        <!-- About -->
+        <div class="section">
+            <h2 class="section-title">About Legendary Classes</h2>
+            <div class="about-content">
+                <p>Legendary Classes is your premier coaching institute in Jhansi, providing world-class education for classes 9-12 and competitive exams (JEE, NEET, SSC, CGL, CUET).</p>
+                <p>With 5+ years of excellence, 500+ successful students, and a 97% success rate, we're committed to making every student a legend.</p>
+                <div class="facilities-grid">
+                    <div class="facility">📚 Specialized Notes</div>
+                    <div class="facility">🎓 Doubt Classes</div>
+                    <div class="facility">💻 Digital Classes</div>
+                    <div class="facility">📝 Weekly Exams</div>
+                    <div class="facility">📖 Library Access</div>
+                    <div class="facility">🏆 Expert Faculty</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievers -->
+        <div class="section section-alt">
+            <h2 class="section-title">Our Achievers</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">⭐</div>
+                    <h3>Himanshu Gupta</h3>
+                    <p>Cleared CA Foundation</p>
+                    <span class="achievement-badge">All India Rank</span>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">⭐</div>
+                    <h3>Devansh Gupta</h3>
+                    <p>District Top in Jhansi</p>
+                    <span class="achievement-badge">District Rank 1</span>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">⭐</div>
+                    <h3>Simran Rathore</h3>
+                    <p>Cleared NDA in First Attempt</p>
+                    <span class="achievement-badge">NDA 2024</span>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">⭐</div>
+                    <h3>Dhruv Rathore</h3>
+                    <p>Cleared JEE MAINS</p>
+                    <span class="achievement-badge">JEE 2024</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teachers -->
+        <div class="section">
+            <h2 class="section-title">Expert Faculty</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="teacher-avatar">S</div>
+                    <h3>Suryansh Sir</h3>
+                    <p>Institute Director</p>
+                    <p style="font-size: 0.9rem; color: #F39C12; margin-top: 0.5rem;">Overall Excellence</p>
+                </div>
+                <div class="card">
+                    <div class="teacher-avatar">D</div>
+                    <h3>Devansh Sir</h3>
+                    <p>Commerce Expert</p>
+                    <p style="font-size: 0.9rem; color: #F39C12; margin-top: 0.5rem;">Accountancy & Business</p>
+                </div>
+                <div class="card">
+                    <div class="teacher-avatar">H</div>
+                    <h3>Himanshu Sir</h3>
+                    <p>Economics Specialist</p>
+                    <p style="font-size: 0.9rem; color: #F39C12; margin-top: 0.5rem;">Economics Expert</p>
+                </div>
+                <div class="card">
+                    <div class="teacher-avatar">D</div>
+                    <h3>Dhruv Sir</h3>
+                    <p>Science Expert</p>
+                    <p style="font-size: 0.9rem; color: #F39C12; margin-top: 0.5rem;">Physics & Chemistry</p>
+                </div>
+                <div class="card">
+                    <div class="teacher-avatar">S</div>
+                    <h3>Shiva Sir</h3>
+                    <p>Foundation Teacher</p>
+                    <p style="font-size: 0.9rem; color: #F39C12; margin-top: 0.5rem;">Class 9-10</p>
+                </div>
+                <div class="card">
+                    <div class="teacher-avatar">R</div>
+                    <h3>Rajdeep Sir</h3>
+                    <p>Science & Language</p>
+                    <p style="font-size: 0.9rem; color: #F39C12; margin-top: 0.5rem;">Biology & English</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fee Structure -->
+        <div class="section section-alt" id="fees">
+            <h2 class="section-title">Fee Structure</h2>
+            <div class="grid-3">
+                <div class="card fee-card">
+                    <h3>Class 9-10</h3>
+                    <p class="fee-amount">₹1,500</p>
+                    <p style="color: #999; margin-bottom: 1rem;">Per Month</p>
+                    <ul class="fee-benefits">
+                        <li>✓ All Classes</li>
+                        <li>✓ Study Material</li>
+                        <li>✓ Weekly Exams</li>
+                        <li>✓ Doubt Resolution</li>
+                    </ul>
+                </div>
+                <div class="card fee-card">
+                    <h3>Class 11 (PCM/PCB)</h3>
+                    <p class="fee-amount">₹600</p>
+                    <p style="color: #999; margin-bottom: 1rem;">Per Subject/Month</p>
+                    <ul class="fee-benefits">
+                        <li>✓ Specialized Coaching</li>
+                        <li>✓ Digital Material</li>
+                        <li>✓ Practice Tests</li>
+                        <li>✓ Library Access</li>
+                    </ul>
+                </div>
+                <div class="card fee-card highlight">
+                    <h3>Class 12 (PCM/PCB)</h3>
+                    <p class="fee-amount">₹900</p>
+                    <p style="color: #999; margin-bottom: 1rem;">Per Subject/Month</p>
+                    <ul class="fee-benefits">
+                        <li>✓ Board Exam Prep</li>
+                        <li>✓ Competitive Exams</li>
+                        <li>✓ Mock Tests</li>
+                        <li>✓ Mentorship</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="section">
+            <h2 class="section-title">Class Timings</h2>
+            <div class="grid-2">
+                <div class="schedule-card">
+                    <h3>📅 Class 9-10</h3>
+                    <p class="time">2:00 PM - 4:00 PM</p>
+                    <p>Monday - Saturday</p>
+                </div>
+                <div class="schedule-card">
+                    <h3>📅 Class 11-12</h3>
+                    <p class="time">4:00 PM - 6:00 PM</p>
+                    <p>Monday - Saturday</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="section section-alt">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div>
+                    <div class="info-card">
+                        <h3>📍 Address</h3>
+                        <p>Legendary Classes<br/>Near Mission Compound<br/>Jhansi, Uttar Pradesh</p>
+                    </div>
+                    <div class="info-card" style="margin-top: 1rem;">
+                        <h3>📞 Contact</h3>
+                        <p>Phone: <strong>8542016713</strong></p>
+                        <p>Email: <strong>suryanshbundela69@gmail.com</strong></p>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject" required>
+                    <textarea placeholder="Message" rows="4" required></textarea>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Legendary Classes. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Making legends every day | Jhansi, UP</p>
+        </footer>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="page">
+        <div class="auth-page">
+            <div class="auth-card">
+                <h2>Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p>Don't have an account? <a onclick="showPage('register')">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="register-page" class="page">
+        <div class="auth-page">
+            <div class="auth-card">
+                <h2>Register</h2>
+                <form onsubmit="handleRegister(event)">
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="tel" id="regPhone" placeholder="Phone" required>
+                    <select id="regClass" required>
+                        <option value="">Select Class</option>
+                        <option value="9th">9th</option>
+                        <option value="10th">10th</option>
+                        <option value="11th-PCM">11th (PCM)</option>
+                        <option value="11th-PCB">11th (PCB)</option>
+                        <option value="12th">12th</option>
+                    </select>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <p>Already registered? <a onclick="showPage('login')">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboard-page" class="page">
+        <div class="dashboard-page">
+            <div class="dashboard-header">
+                <h1 id="dashboardTitle">Welcome, Student!</h1>
+                <p id="dashboardClass">Class: Not Selected</p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <div class="grid-3" style="gap: 1.5rem;">
+                    <div class="stat-box">
+                        <h3>Tests Taken</h3>
+                        <p class="big-number">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Average Score</h3>
+                        <p class="big-number">0%</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Overall Rank</h3>
+                        <p class="big-number">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                <h2 class="section-title" style="margin-bottom: 1.5rem; margin-top: 0;">Available Tests</h2>
+                <div class="tests-list">
+                    <div class="test-card">
+                        <h3>Mathematics Full Test</h3>
+                        <p class="test-subject" style="color: #666; font-size: 0.9rem;">Class 10 | 90 marks</p>
+                        <p style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;">30 questions | 2 hours</p>
+                        <button class="btn-secondary" style="width: 100%;">Take Test</button>
+                    </div>
+                    <div class="test-card">
+                        <h3>Science Full Test</h3>
+                        <p class="test-subject" style="color: #666; font-size: 0.9rem;">Class 10 | 80 marks</p>
+                        <p style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;">40 questions | 2 hours</p>
+                        <button class="btn-secondary" style="width: 100%;">Take Test</button>
+                    </div>
+                    <div class="test-card">
+                        <h3>English Full Test</h3>
+                        <p class="test-subject" style="color: #666; font-size: 0.9rem;">Class 10 | 70 marks</p>
+                        <p style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;">35 questions | 1.5 hours</p>
+                        <button class="btn-secondary" style="width: 100%;">Take Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h2 class="section-title" style="margin-bottom: 1.5rem; margin-top: 0;">Performance Analytics</h2>
+                <p style="text-align: center; color: #999; padding: 2rem;">Performance charts will be displayed here. Take tests to see your analytics!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="admin-page" class="page">
+        <div class="dashboard-page">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your coaching institute</p>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-button active" onclick="switchAdminTab('overview')">Overview</button>
+                <button class="tab-button" onclick="switchAdminTab('tests')">Tests</button>
+                <button class="tab-button" onclick="switchAdminTab('admissions')">Admissions</button>
+                <button class="tab-button" onclick="switchAdminTab('materials')">Materials</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview-tab" class="admin-section">
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <h3>Total Students</h3>
+                        <p class="big-number">500+</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h3>Total Tests</h3>
+                        <p class="big-number">50+</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h3>New Admissions</h3>
+                        <p class="big-number">25</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h3>Revenue</h3>
+                        <p class="big-number">₹15L</p>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h2 style="color: var(--primary); margin-bottom: 1rem; font-family: 'Aleo';">Recent Admissions</h2>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rajesh Kumar</td>
+                                <td>10th</td>
+                                <td>rajesh@email.com</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Priya Singh</td>
+                                <td>11th PCM</td>
+                                <td>priya@email.com</td>
+                                <td><span class="status approved">Approved</span></td>
+                            </tr>
+                            <tr>
+                                <td>Amit Patel</td>
+                                <td>12th</td>
+                                <td>amit@email.com</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tests Tab -->
+            <div id="tests-tab" class="admin-section" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 1rem; font-family: 'Aleo';">Manage Tests</h2>
+                <button class="btn-primary" onclick="alert('Create test functionality here')">+ Create New Test</button>
+                <p style="margin-top: 2rem; padding: 2rem; background: var(--light); border-radius: 8px; text-align: center;">Test management interface will be displayed here</p>
+            </div>
+
+            <!-- Admissions Tab -->
+            <div id="admissions-tab" class="admin-section" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 1rem; font-family: 'Aleo';">Manage Admissions</h2>
+                <p style="margin-top: 2rem; padding: 2rem; background: var(--light); border-radius: 8px; text-align: center;">Admission management interface will be displayed here</p>
+            </div>
+
+            <!-- Materials Tab -->
+            <div id="materials-tab" class="admin-section" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 1rem; font-family: 'Aleo';">Manage Study Materials</h2>
+                <button class="btn-primary" onclick="alert('Upload material functionality here')">+ Upload Material</button>
+                <p style="margin-top: 2rem; padding: 2rem; background: var(--light); border-radius: 8px; text-align: center;">Material management interface will be displayed here</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        // Mock Database
+        const mockUsers = [
+            { id: 1, name: 'Student User', email: 'student@email.com', password: '123456', role: 'student', class: '10th' },
+            { id: 2, name: 'Admin User', email: 'admin@email.com', password: '123456', role: 'admin', class: 'Admin' }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavAuth();
+        });
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            if (pageName === 'dashboard') {
+                if (!currentUser) {
+                    showPage('login');
+                    return;
+                }
+                document.getElementById('dashboard-page').classList.add('active');
+                updateDashboard();
+            } else if (pageName === 'admin') {
+                if (!currentUser || currentUser.role !== 'admin') {
+                    showPage('home');
+                    return;
+                }
+                document.getElementById('admin-page').classList.add('active');
+            } else {
+                document.getElementById(pageName + '-page').classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // Update Navigation Auth
+        function updateNavAuth() {
+            const navAuth = document.getElementById('navAuth');
+            if (currentUser) {
+                navAuth.innerHTML = `
+                    <div class="user-menu">
+                        <span class="user-name">👤 ${currentUser.name}</span>
+                        <button class="logout-btn" onclick="handleLogout()">Logout</button>
+                        ${currentUser.role === 'admin' ? `<button class="logout-btn" onclick="showPage('admin')" style="background: rgba(255, 255, 255, 0.4);">Admin</button>` : `<button class="logout-btn" onclick="showPage('dashboard')" style="background: rgba(255, 255, 255, 0.4);">Dashboard</button>`}
+                    </div>
+                `;
+            } else {
+                navAuth.innerHTML = `
+                    <a class="login-link" onclick="showPage('login')">Login</a>
+                    <button class="register-btn" onclick="showPage('register')">Register</button>
+                `;
+            }
+        }
+
+        // Login Handler
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = mockUsers.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateNavAuth();
+                if (user.role === 'admin') {
+                    showPage('admin');
+                } else {
+                    showPage('dashboard');
+                }
+            } else {
+                alert('Invalid email or password');
+            }
+        }
+
+        // Register Handler
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const regClass = document.getElementById('regClass').value;
+
+            if (mockUsers.some(u => u.email === email)) {
+                alert('Email already registered');
+                return;
+            }
+
+            const newUser = {
+                id: mockUsers.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                role: 'student',
+                class: regClass
+            };
+
+            mockUsers.push(newUser);
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            updateNavAuth();
+            showPage('dashboard');
+        }
+
+        // Logout Handler
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateNavAuth();
+            showPage('home');
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            if (currentUser) {
+                document.getElementById('dashboardTitle').textContent = `Welcome, ${currentUser.name}! 👋`;
+                document.getElementById('dashboardClass').textContent = `Class ${currentUser.class}`;
+            }
+        }
+
+        // Contact Form
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            e.target.reset();
+        }
+
+        // Admin Tabs
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tab + '-tab').style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        // Search Function
+        function performSearch() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            if (searchQuery.length > 0) {
+                alert(`Searching for: ${searchQuery}\n\nResults will include tests, materials, and teachers matching your query.`);
+            }
+        }
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Test Credentials for Demo
+        console.log('Demo Credentials:');
+        console.log('Student - Email: student@email.com, Password: 123456');
+        console.log('Admin - Email: admin@email.com, Password: 123456');
+    </script>
+</body>
+</html>
